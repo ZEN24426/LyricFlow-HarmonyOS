@@ -191,7 +191,7 @@ export class DirectAudioWriteService {
       checkedSize(source.fd);
       seekTo(source.fd, 0);
       await assertFormatSignature(source.fd, extension);
-      fileIo.fsyncSync(source.fd);
+      await fileIo.fsync(source.fd);
       return '所选文件读写打开、协作锁和随机定位检测通过；尚未修改音频。';
     } catch (error) {
       throw new Error('无法安全访问所选音频：' + errorMessage(error as Object));
